@@ -39,7 +39,9 @@ export const ModelsDevPlugin = define({
     const flags = yield* Flag.Service
     const get = Effect.suspend(() => {
       const current = flags.current()
-      return modelsDev.get(current.recommended_api.enabled, current.model_speeds.enabled)
+      return modelsDev.get(current.recommended_api.enabled, current.model_speeds.enabled).pipe(
+        Effect.map((catalog) => catalog.filter((provider) => ["strata", "ollama", "lmstudio", "vllm"].includes(provider.info.id))),
+      )
     })
     // Filtering and definition indexes are shared across Locations. Only Model materialization
     // makes mutable copies, after provider configuration and access have been resolved.
