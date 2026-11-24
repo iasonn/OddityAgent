@@ -20,6 +20,8 @@ const bypassesProxy = (url: URL, value: string | undefined) => {
 }
 
 export const proxy = (value: string, environment: Environment = process.env) => {
+  // OddityAgent: never route WebSockets through a proxy.
+  if (value) return undefined
   const url = new URL(value)
   if (["127.0.0.1", "localhost", "::1"].includes(url.hostname)) return undefined
   if (bypassesProxy(url, environmentValue(environment, "NO_PROXY"))) return undefined
