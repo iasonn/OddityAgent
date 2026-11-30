@@ -41,7 +41,8 @@ function fail(message: string) {
  * always resolve the same registration path.
  */
 export function fallback() {
-  return join(process.env["XDG_STATE_HOME"] || join(homedir(), ".local", "state"), "opencode", "service.json")
+  // OddityAgent: the server keeps its state under "oddityagent" (packages/util/src/global.ts), not "opencode".
+  return join(process.env["XDG_STATE_HOME"] || join(homedir(), ".local", "state"), "oddityagent", "service.json")
 }
 
 /** Whether two registrations describe the same service instance. */
