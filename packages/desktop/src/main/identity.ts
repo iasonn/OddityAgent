@@ -3,15 +3,15 @@ import path from "node:path"
 export type Channel = "local" | "dev" | "beta" | "prod"
 
 const appNames: Record<Channel, string> = {
-  local: "OpenCode Dev",
-  dev: "OpenCode Dev",
+  local: "OddityAgent",
+  dev: "OddityAgent",
   beta: "OpenCode Beta",
   prod: "OpenCode",
 }
 
 const appIDs: Record<Channel, string> = {
-  local: "ai.opencode.desktop.dev",
-  dev: "ai.opencode.desktop.dev",
+  local: "com.oddityshop.oddityagent",
+  dev: "com.oddityshop.oddityagent",
   beta: "ai.opencode.desktop.beta",
   prod: "ai.opencode.desktop",
 }

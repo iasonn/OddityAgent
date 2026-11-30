@@ -38,6 +38,7 @@
     "./activity-ring": "./src/feedback/activity-ring/activity-ring.tsx",
     "./avatar": "./src/data-display/avatar/avatar.tsx",
     "./badge": "./src/data-display/badge/badge.tsx",
+    "./brand": "./src/brand/brand.tsx",
     "./button": "./src/actions/button/button.tsx",
     "./button.css": "./src/actions/button/button.css",
     "./checkbox": "./src/forms/checkbox/checkbox.tsx",

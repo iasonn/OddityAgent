@@ -5,9 +5,9 @@ test.each([
   {
     channel: "dev",
     packaged: true,
-    appName: "OpenCode Dev",
-    appID: "ai.opencode.desktop.dev",
-    appUserModelID: "ai.opencode.desktop.dev",
+    appName: "OddityAgent",
+    appID: "com.oddityshop.oddityagent",
+    appUserModelID: "com.oddityshop.oddityagent",
   },
   {
     channel: "beta",

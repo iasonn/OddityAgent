@@ -40,7 +40,7 @@ import {
 import { BaseBranchPicker } from "./workspace/selector"
 import { NewSessionBrickBreaker } from "./brick-breaker"
 import { NewSessionPinBoard } from "./pin-board"
-import { NewSessionWordmark } from "./wordmark"
+import { BrandLogo } from "@opencode/ui/brand"
 import {
   createWordmarkState,
   selectBrickBreaker,
@@ -102,13 +102,12 @@ export function NewSessionView(props: {
         />
         <div class="absolute inset-x-0 top-[25.375%] flex justify-center px-6">
           <div class={NEW_SESSION_CONTENT_WIDTH}>
-            <NewSessionWordmark
-              ref={setLogo}
-              state={wordmark}
-              onEvent={dispatchWordmark}
-              play
-              sound={settings.sounds.interfaceEnabled}
-            />
+            {/* OddityAgent: a static wordmark in place of upstream's interactive one. */}
+            <div class="pointer-events-none mx-auto w-full max-w-[720px]">
+              <div ref={setLogo} class="mx-auto w-4/5">
+                <BrandLogo class="block h-auto w-full" />
+              </div>
+            </div>
             <div class="mt-8 flex flex-col gap-3">
               <div data-slot="new-session-composer" class="flex flex-col gap-1">
                 <div class="relative z-10">
