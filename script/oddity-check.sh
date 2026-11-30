@@ -22,6 +22,7 @@ echo "Checking OddityAgent changes..."
 check packages/core/src/effect/local-inference-policy.ts "isLocalInferenceURL" "model requests limited to local/private addresses"
 check packages/core/src/effect/app-node-platform.ts "localInferenceOnly" "model request blocker wired in"
 check packages/core/src/effect/websocket-constructor.ts "public WebSocket endpoint blocked" "WebSocket blocker"
+check packages/core/src/plugin/internal.ts "OddityAgent.builtin(pre)" "only local provider plugins run"
 check packages/core/src/plugin/models-dev.ts '"strata", "ollama", "lmstudio", "vllm"' "only local providers offered"
 check packages/core/src/plugin/provider/local.ts "headerTimeout: false" "no timeouts for local models"
 check packages/core/src/plugin/provider/strata.ts "item.capabilities?.tools ?? true" "Strata models get tools"
@@ -58,8 +59,8 @@ fi
 echo "All OddityAgent changes are in place."
 
 if command -v bun >/dev/null 2>&1 && [ -d node_modules ]; then
-  echo "Running the local-only policy test..."
-  (cd packages/core && bun test test/local-inference-policy.test.ts) || exit 1
+  echo "Running the local-only tests..."
+  (cd packages/core && bun test test/local-inference-policy.test.ts test/oddity-plugins.test.ts) || exit 1
 fi
 
 echo
