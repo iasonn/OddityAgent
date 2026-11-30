@@ -3069,12 +3069,18 @@ export interface ConfigApi<E = never> {
 }
 
 export type ExperimentalConfigUpdateInput = {
-  readonly shell?: string | null
-  readonly strata?: { readonly baseURL: string; readonly apiKey?: string | null; readonly model?: string | null }
+  readonly shell?: string | null | undefined
+  readonly strata?:
+    | {
+        readonly baseURL: string
+        readonly apiKey?: string | null | undefined
+        readonly model?: string | null | undefined
+      }
+    | undefined
 }
 export type ExperimentalConfigUpdateOutput = void
 export type ExperimentalConfigUpdateOperation<E = never> = (
-  input: ExperimentalConfigUpdateInput,
+  input?: ExperimentalConfigUpdateInput,
 ) => Effect.Effect<ExperimentalConfigUpdateOutput, E>
 
 export interface ExperimentalConfigApi<E = never> {
