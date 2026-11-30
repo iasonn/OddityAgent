@@ -1,8 +1,8 @@
 import { Effect, Schema } from "effect"
 import { createLocalProviderPlugin } from "./local.js"
 
-// OpenAI-compatible local inference. Discovery does not assume vision or tool
-// support from a model name; explicit model configuration can override these.
+// OpenAI-compatible local inference on the Dell. Tools are on unless the server says otherwise;
+// vision is off unless the server says otherwise.
 const RemoteModel = Schema.Struct({
   id: Schema.String,
   name: Schema.optional(Schema.String),
@@ -18,7 +18,8 @@ export const make = createLocalProviderPlugin({
   id: "oddityagent.provider.strata",
   providerID: "strata",
   name: "Strata",
-  origin: "http://127.0.0.1:8080",
+  // The Dell that runs Strata; a `providers.strata.settings.baseURL` in config overrides it.
+  origin: "http://10.0.0.60:8080",
   discover: (client) =>
     Effect.gen(function* () {
       const response = yield* client.getJson("/v1/models", Response)
@@ -29,7 +30,8 @@ export const make = createLocalProviderPlugin({
     name: item.name,
     context: item.context_length,
     vision: item.capabilities?.vision,
-    tools: item.capabilities?.tools,
+    // llama.cpp-style servers don't report tool support, and Qwen models call tools, so assume yes unless told no.
+    tools: item.capabilities?.tools ?? true,
   }),
 })
 

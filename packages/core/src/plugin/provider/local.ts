@@ -77,6 +77,9 @@ export function createLocalProviderPlugin<Discovered>(input: {
               baseURL: source.current.baseURL,
               provider: input.providerID,
               apiKey: source.current.apiKey ?? "",
+              // OddityAgent: local models can take minutes to start or between chunks; never cut them off.
+              headerTimeout: false,
+              chunkTimeout: false,
             }
             if (!loaded.connected) provider.integrationID = undefined
           })
