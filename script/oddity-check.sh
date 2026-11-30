@@ -25,7 +25,7 @@ check packages/core/src/effect/websocket-constructor.ts "public WebSocket endpoi
 check packages/core/src/plugin/internal.ts "OddityAgent.builtin(pre)" "only local provider plugins run"
 check packages/core/src/models-dev.ts "Effect.map(localCatalog)" "only local providers offered"
 check packages/core/src/plugin/provider/local.ts "headerTimeout: false" "no timeouts for local models"
-check packages/core/src/plugin/provider/strata.ts "item.capabilities?.tools ?? true" "Strata models get tools"
+check packages/core/src/plugin/provider/strata.ts "tools: item.tools ?? true" "Strata models get tools"
 check packages/core/src/plugin/provider/strata.ts "10.0.0.60:8080" "Strata defaults to the Dell"
 
 # Own identity, so it runs beside OpenCode and never turns back into it
