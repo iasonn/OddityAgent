@@ -213,7 +213,8 @@ export const SettingsProviders: Component<{
     ),
   )
 
-  const connected = createMemo(() => connectedProviders(pageState(), available()))
+  // OddityAgent: Strata is configured only in its own section above, so it is left out of this list.
+  const connected = createMemo(() => connectedProviders(pageState(), available()).filter((item) => item.id !== "strata"))
 
   const consoleGroup = createMemo(() => consoleProviderGroup(available()))
 

@@ -41,6 +41,8 @@ check packages/desktop/src/main/identity.ts 'dev: "com.oddityshop.oddityagent"' 
 
 # Settings page and branding
 check packages/app/src/settings/providers/providers.tsx "<StrataSettings />" "Strata settings page"
+check packages/app/src/settings/providers/providers.tsx 'item.id !== "strata"' "Strata configured in one place only"
+check packages/core/src/plugin/provider/strata.ts "flatMap(parse)" "lenient Strata model list"
 check packages/core/src/config.ts "patch.strata" "server saves Strata settings"
 check packages/schema/src/config.ts "StrataPatch" "Strata settings API"
 check packages/client/src/promise/generated/client.ts 'strata: input["strata"]' "client sends Strata settings (run bun run generate in packages/client)"
