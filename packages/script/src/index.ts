@@ -24,6 +24,9 @@ const env = {
 const CHANNEL = await (async () => {
   if (env.OPENCODE_CHANNEL) return env.OPENCODE_CHANNEL
   if (env.OPENCODE_VERSION && !env.OPENCODE_VERSION.startsWith("0.0.0-")) return "latest"
+  // OddityAgent: always build as "dev", whatever the git branch is called. Upstream names the channel after the
+  // branch, which makes the server register as service-<branch>.json while the desktop app waits for service.json.
+  return "dev"
   const branch = await $`git branch --show-current`.text().then((x) => x.trim())
   if (!branch) return "detached"
   const channel = branch.replace(/[^a-zA-Z0-9._-]/g, "-")
