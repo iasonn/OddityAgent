@@ -1,9 +1,10 @@
 import { Button } from "@opencode/ui/button"
 import { TextField } from "@opencode/ui/text-field"
-import { createEffect, onCleanup, Show, type Component } from "solid-js"
+import { createEffect, For, onCleanup, Show, type Component } from "solid-js"
 import { createStore } from "solid-js/store"
 import type { ConfigEntry } from "@opencode/client/promise"
 import { useServerSDK } from "@/runtime/server/client"
+import { useProviders } from "@/providers/catalog/providers"
 import { formatServerError } from "@/runtime/server/errors"
 import { useLanguage } from "@/runtime/i18n/language"
 import { showToast } from "@/shell/notifications/toast"
@@ -20,6 +21,9 @@ const DEFAULT_URL = "http://10.0.0.60:8080/v1"
 export const StrataSettings: Component = () => {
   const language = useLanguage()
   const serverSdk = useServerSDK()
+  const providers = useProviders(() => undefined)
+  // What Strata itself reported, through the server's model discovery.
+  const discovered = () => Object.keys(providers.all().get("strata")?.models ?? {}).toSorted()
   const [store, setStore] = createStore({
     saved: undefined as { baseURL: string; hasKey: boolean; model: string } | undefined,
     baseURL: "",
@@ -79,6 +83,30 @@ export const StrataSettings: Component = () => {
     <div class="settings-section" data-component="strata-settings-section">
       <h3 class="settings-section-title">{language.t("settings.strata.title")}</h3>
       <SettingsList>
+        <SettingsRow
+          title={language.t("settings.strata.status.title")}
+          description={language.t(
+            !providers.ready()
+              ? "settings.strata.status.checking"
+              : discovered().length > 0
+                ? "settings.strata.status.connected"
+                : "settings.strata.status.none",
+          )}
+        >
+          <div class="flex max-w-72 flex-wrap justify-end gap-1">
+            <For each={discovered()}>
+              {(id) => (
+                <Button
+                  size="small"
+                  variant={store.model.trim() === id ? "outline" : "ghost"}
+                  onClick={() => setStore("model", id)}
+                >
+                  {id}
+                </Button>
+              )}
+            </For>
+          </div>
+        </SettingsRow>
         <SettingsRow
           title={language.t("settings.strata.address.title")}
           description={language.t("settings.strata.address.description")}
