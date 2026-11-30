@@ -8,9 +8,12 @@ const proxy = (_value: string, _environment?: Readonly<Record<string, string | u
 
 const layer = Layer.effect(
   Socket.WebSocketConstructor,
-  Effect.map(Socket.WebSocketConstructor, (construct) => (url: string, input?: Socket.WebSocketConstructorOptions) => {
-    if (!isLocalInferenceURL(url)) throw new Error("OddityAgent: public WebSocket endpoint blocked")
-    return construct(url, input)
+  Effect.gen(function* () {
+    const construct = yield* Socket.WebSocketConstructor
+    return (url: string, input?: Socket.WebSocketConstructorOptions) => {
+      if (!isLocalInferenceURL(url)) throw new Error("OddityAgent: public WebSocket endpoint blocked")
+      return construct(url, input)
+    }
   }),
 ).pipe(Layer.provide(platformLayer))
 

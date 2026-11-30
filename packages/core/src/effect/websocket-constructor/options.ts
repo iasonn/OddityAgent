@@ -19,20 +19,8 @@ const bypassesProxy = (url: URL, value: string | undefined) => {
   })
 }
 
-export const proxy = (value: string, environment: Environment = process.env) => {
-  // OddityAgent: never route WebSockets through a proxy.
-  if (value) return undefined
-  const url = new URL(value)
-  if (["127.0.0.1", "localhost", "::1"].includes(url.hostname)) return undefined
-  if (bypassesProxy(url, environmentValue(environment, "NO_PROXY"))) return undefined
-  const protocolProxy = url.protocol === "wss:" ? "WSS_PROXY" : "WS_PROXY"
-  const standardProxy = url.protocol === "wss:" ? "HTTPS_PROXY" : "HTTP_PROXY"
-  return (
-    environmentValue(environment, protocolProxy) ??
-    environmentValue(environment, standardProxy) ??
-    environmentValue(environment, "ALL_PROXY")
-  )
-}
+// OddityAgent: never route WebSockets through a proxy; only local/private hosts are reachable anyway.
+export const proxy = (_value: string, _environment: Environment = process.env): string | undefined => undefined
 
 export const constructorOptions = (
   input: Socket.WebSocketConstructorOptions | undefined,
