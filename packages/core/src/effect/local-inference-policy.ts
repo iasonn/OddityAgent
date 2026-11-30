@@ -17,3 +17,7 @@ export function isLocalInferenceURL(value: string): boolean {
 }
 
 export const localProviderIDs: ReadonlySet<string> = new Set(["strata", "ollama", "lmstudio", "vllm"])
+
+/** OddityAgent: keep only local providers in the models.dev catalog. */
+export const localCatalog = <T extends { readonly info: { readonly id: string } }>(catalog: readonly T[]) =>
+  catalog.filter((provider) => localProviderIDs.has(provider.info.id))

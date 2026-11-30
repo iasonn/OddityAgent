@@ -1,4 +1,5 @@
 import { Cause, Context, Duration, Effect, Layer, Option, Result, Schedule, Schema, Semaphore } from "effect"
+import { localCatalog } from "./effect/local-inference-policy.js"
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { ConfigProvider } from "@opencode/schema/config/provider"
 import { MaxTokensField, MediaInput } from "@opencode/schema/model-compatibility"
@@ -916,7 +917,8 @@ export const layer = (options?: Options) =>
         yield* Effect.forkScoped(refresh().pipe(Effect.repeat(Schedule.spaced(ttl)), Effect.ignore))
       }
 
-      return Service.of({ get, refresh })
+      // OddityAgent: the catalog only lists local providers.
+      return Service.of({ get: (...args: Parameters<typeof get>) => get(...args).pipe(Effect.map(localCatalog)), refresh })
     }),
   )
 
