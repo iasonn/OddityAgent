@@ -63,7 +63,8 @@ export function defaultPort(channel = OPENCODE_CHANNEL, platform = process.platf
 }
 
 function channelPort(channel: string) {
-  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0de
+  // OddityAgent: 0xC0EE (49390), not upstream's 0xC0DE (49374), so it runs beside an installed OpenCode.
+  if (channel === "latest" || channel === "dev" || channel === "beta" || channel === "next") return 0xc0ee
   if (channel === "local") return 0xc0df
   return 10_000 + (Number.parseInt(Hash.fast(channel).slice(0, 8), 16) % 50_000)
 }
