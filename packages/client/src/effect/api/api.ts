@@ -3068,7 +3068,10 @@ export interface ConfigApi<E = never> {
   readonly update: ExperimentalConfigUpdateOperation<E>
 }
 
-export type ExperimentalConfigUpdateInput = { readonly shell: string | null }
+export type ExperimentalConfigUpdateInput = {
+  readonly shell?: string | null
+  readonly strata?: { readonly baseURL: string; readonly apiKey?: string | null; readonly model?: string | null }
+}
 export type ExperimentalConfigUpdateOutput = void
 export type ExperimentalConfigUpdateOperation<E = never> = (
   input: ExperimentalConfigUpdateInput,

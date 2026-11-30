@@ -528,13 +528,23 @@ export const layer = (options?: Options) =>
             (yield* Effect.filter(candidates, fs.isFile)).at(-1) ?? path.join(directory, "opencode.jsonc")
           const text = (yield* fs.readFileStringSafe(filepath)) ?? "{}\n"
           const updated = yield* Effect.try({
-            try: () =>
-              applyEdits(
-                text,
-                modify(text, ["shell"], patch.shell ?? undefined, {
-                  formattingOptions: { tabSize: 2, insertSpaces: true },
-                }),
-              ),
+            try: () => {
+              const formatting = { formattingOptions: { tabSize: 2, insertSpaces: true } }
+              const set = (current: string, at: (string | number)[], value: unknown) =>
+                applyEdits(current, modify(current, at, value, formatting))
+              let next = text
+              if (patch.shell !== undefined) next = set(next, ["shell"], patch.shell ?? undefined)
+              // OddityAgent: the Strata settings page.
+              if (patch.strata) {
+                const strata = patch.strata
+                next = set(next, ["providers", "strata", "settings", "baseURL"], strata.baseURL.trim())
+                if (strata.apiKey !== undefined)
+                  next = set(next, ["providers", "strata", "settings", "apiKey"], strata.apiKey?.trim() || undefined)
+                if (strata.model !== undefined)
+                  next = set(next, ["model"], strata.model?.trim() ? `strata/${strata.model.trim()}` : undefined)
+              }
+              return next
+            },
             catch: (cause) => new FSUtil.FileSystemError({ method: "config.update", cause }),
           })
           yield* fs.writeWithDirs(filepath, updated.endsWith("\n") ? updated : `${updated}\n`)

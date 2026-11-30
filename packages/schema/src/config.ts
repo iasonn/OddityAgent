@@ -120,8 +120,18 @@ export class Info extends Schema.Class<Info>("Config.Info")({
   experimental: ConfigExperimental.Info.pipe(optional),
 }) {}
 
+/** OddityAgent: the Strata settings page writes these into `providers.strata` and `model`. */
+export const StrataPatch = Schema.Struct({
+  baseURL: Schema.String,
+  /** Omitted keeps the saved key; null removes it. */
+  apiKey: Schema.NullOr(Schema.String).pipe(optional),
+  /** A Strata model ID to start new sessions with; null clears the default. */
+  model: Schema.NullOr(Schema.String).pipe(optional),
+})
+
 export const Patch = Schema.Struct({
-  shell: Schema.NullOr(Schema.String),
+  shell: Schema.NullOr(Schema.String).pipe(optional),
+  strata: StrataPatch.pipe(optional),
 }).annotate({ identifier: "Config.Patch" })
 export interface Patch extends Schema.Schema.Type<typeof Patch> {}
 
