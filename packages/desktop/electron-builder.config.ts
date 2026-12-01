@@ -193,6 +193,9 @@ const getBase = (appId: string): Configuration => {
         NSNetworkVolumesUsageDescription: DESKTOP_NATIVE_ENGLISH["desktop.networkVolumesUsage"],
         NSRemovableVolumesUsageDescription: DESKTOP_NATIVE_ENGLISH["desktop.removableVolumesUsage"],
         NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac: true,
+        // OddityAgent: the server reaches local models on other machines (Strata on the Dell). Without this macOS
+        // can refuse those connections with EHOSTUNREACH instead of asking.
+        NSLocalNetworkUsageDescription: "OddityAgent connects to AI models running on computers on your local network.",
       },
       target: ["dmg", "zip"],
     },

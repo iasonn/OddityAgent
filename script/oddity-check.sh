@@ -52,6 +52,7 @@ check packages/desktop/src/renderer/startup/splash.tsx "<BrandWordmark" "OddityA
 check packages/app/src/shell/errors/error.tsx "<BrandLogo" "OddityAgent logo on the error screen"
 check packages/app/src/settings/about/about.tsx "<BrandLogo" "OddityAgent logo in About"
 check packages/desktop/src/main/windows/early.ts 'title: "OddityAgent"' "window title"
+check packages/desktop/electron-builder.config.ts "NSLocalNetworkUsageDescription" "macOS local network permission prompt"
 
 if [ "$missing" -gt 0 ]; then
   echo
