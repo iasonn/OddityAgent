@@ -51,6 +51,19 @@ own files or in a line or two of an upstream file, which keeps merges small.
 - Settings → Providers → **Strata (local models)**: server address, API key and default model.
 - `packages/ui/src/brand/brand.tsx`: the OddityAgent wordmark. `script/brand-glyphs.py` regenerates its letters.
 
+## Building
+
+```bash
+bun install
+(cd packages/client && bun run generate)
+(cd packages/cli && rm -rf dist && bun run build -- --single)
+(cd packages/desktop && bun run build && bun run pack)
+script/oddity-sign-mac.sh
+```
+
+Then open `dist/desktop/OddityAgent.app`. The signing step matters: unsigned, macOS silently blocks the app from
+reaching Strata on the Dell (EHOSTUNREACH). Signed with your Apple certificate, macOS asks once and remembers.
+
 ## Settings
 
 OddityAgent reads `~/.config/oddityagent/opencode.json`. The Strata page in Settings writes it for you.
