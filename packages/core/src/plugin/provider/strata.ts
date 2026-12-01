@@ -12,6 +12,9 @@ const Response = Schema.Struct({
   models: Schema.optional(Schema.Array(Schema.Unknown)),
 })
 
+/** Strata serves one model family and accepts any model name. */
+const FALLBACK = { id: "qwen3.8-flash-next", name: "Qwen3.8 Flash Next", context: 131072, vision: undefined, tools: undefined }
+
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined)
 
 const flag = (capabilities: unknown, name: string) => {
@@ -51,9 +54,12 @@ export const make = createLocalProviderPlugin({
   origin: "http://10.0.0.60:8080",
   discover: (client) =>
     Effect.gen(function* () {
-      const response = yield* client.getJson("/v1/models", Response)
+      const response = yield* client.getJson("/v1/models", Response).pipe(Effect.orElseSucceed(() => ({})))
       const models = [...(response.data ?? []), ...(response.models ?? [])].flatMap(parse)
-      return models.filter((model, index) => models.findIndex((other) => other.id === model.id) === index)
+      const unique = models.filter((model, index) => models.findIndex((other) => other.id === model.id) === index)
+      // Strata answers to any model name, but lists none while its model is unloaded or the key is wrong. Offer
+      // its model anyway, so the menu is never empty and a request shows Strata's real error instead.
+      return unique.length > 0 ? unique : [FALLBACK]
     }),
   model: (item) => ({
     id: item.id,
